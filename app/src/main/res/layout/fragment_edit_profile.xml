@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@android:color/white">
+
+    <!-- ===== CONTENT ===== -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Header Background Image -->
+        <ImageView
+            android:id="@+id/ivHeaderBackground"
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            android:contentDescription="@string/image_header"
+            android:scaleType="centerCrop"
+            android:src="@drawable/profile_header_bg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Overlay -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            android:background="#40000000"
+            app:layout_constraintEnd_toEndOf="@id/ivHeaderBackground"
+            app:layout_constraintStart_toStartOf="@id/ivHeaderBackground"
+            app:layout_constraintTop_toTopOf="@id/ivHeaderBackground" />
+
+        <!-- Profile Photo Container -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardProfilePhoto"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="140dp"
+            app:cardCornerRadius="60dp"
+            app:cardElevation="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/ivProfilePhoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/image_header"
+                android:scaleType="centerCrop"
+                android:src="@drawable/blank_foto" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Edit Photo Button -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/btnEditPhoto"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            app:cardBackgroundColor="#3B82F6"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="12dp"
+            android:elevation="12dp"
+            app:layout_constraintBottom_toBottomOf="@id/cardProfilePhoto"
+            app:layout_constraintEnd_toEndOf="@id/cardProfilePhoto"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="4dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/image_header"
+                android:src="@drawable/ic_edit"
+                app:tint="@android:color/white" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Form Container -->
+        <LinearLayout
+            android:id="@+id/formContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="24dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardProfilePhoto">
+
+            <!-- Nama -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/nama"
+                android:textColor="#1E293B"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/dropdown_popup_bg"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <EditText
+                    android:id="@+id/etNama"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:hint="@string/masukkan_nama"
+                    android:inputType="textPersonName"
+                    android:autofillHints="name"
+                    android:padding="16dp"
+                    android:textColor="#1E293B"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Tanggal Lahir -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tanggal_lahirr"
+                android:textColor="#1E293B"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/dropdown_popup_bg"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <EditText
+                    android:id="@+id/etTanggalLahir"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:hint="@string/dd_mm_yyyy"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:padding="16dp"
+                    android:textColor="#1E293B"
+                    android:textSize="16sp" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@string/image_header"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="#3B82F6" />
+            </LinearLayout>
+
+            <!-- Alamat -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/alamat"
+                android:textColor="#1E293B"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/dropdown_popup_bg"
+                android:orientation="horizontal"
+                android:gravity="top"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <EditText
+                    android:id="@+id/etAlamat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:hint="@string/masukkan_alamat"
+                    android:inputType="textMultiLine"
+                    android:autofillHints="postalAddress"
+                    android:minLines="3"
+                    android:gravity="top"
+                    android:padding="16dp"
+                    android:textColor="#1E293B"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- No Handphone -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/hp"
+                android:textColor="#1E293B"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                android:background="@drawable/dropdown_popup_bg"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <EditText
+                    android:id="@+id/etNoHandphone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:hint="@string/masukkan_nomor_handphone"
+                    android:inputType="phone"
+                    android:autofillHints="phone"
+                    android:padding="16dp"
+                    android:textColor="#1E293B"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="24dp">
+
+                <!-- Button Selesai -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelesai"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/simpan"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    app:cornerRadius="12dp"
+                    app:backgroundTint="#3B82F6" />
+
+                <!-- Button Batal -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBatal"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/batal"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#EF4444"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="#EF4444"
+                    app:strokeWidth="2dp"
+                    app:backgroundTint="@android:color/white" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+    <!-- ===== LOADING OVERLAY ===== -->
+    <FrameLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+</FrameLayout>

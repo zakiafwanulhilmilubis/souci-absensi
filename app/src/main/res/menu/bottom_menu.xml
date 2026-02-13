@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/bottom_home"
+        android:title="@string/home"
+        android:icon="@drawable/outline_home_24"/>
+
+    <item
+        android:id="@+id/bottom_history"
+        android:title="@string/history"
+        android:icon="@drawable/baseline_event_note_24"/>
+
+    <item
+        android:id="@+id/bottom_profile"
+        android:title="@string/profile"
+        android:icon="@drawable/outline_account_circle_24"/>
+</menu>

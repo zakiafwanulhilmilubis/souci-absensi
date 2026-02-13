@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">Absensi Souci</string>
+    <string name="home">Home</string>
+    <string name="history">History</string>
+    <string name="profile">Profile</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="home_fragment">HOME FRAGMENT</string>
+    <string name="history_fragment">HISTORY FRAGMENT</string>
+    <string name="profile_fragment">PROFILE FRAGMENT</string>
+    <string name="selamat_datang">Selamat Datang,</string>
+    <string name="john_doe">--- ---</string>
+    <string name="business_process_development">--- ---</string>
+    <string name="notification">Notification</string>
+    <string name="location">Location</string>
+    <string name="jl_sei_serayu_no_87_babura_sunggal_kec_medan_sunggal_kota_medan_sumatera_utara">--- ---</string>
+    <string name="dropdown">Dropdown</string>
+    <string name="pilih_shift">Pilih Shift ...</string>
+    <string name="absen">Absen</string>
+    <string name="lembur">Lembur</string>
+    <string name="cuti">Cuti</string>
+    <string name="izin_sakit">Izin/Sakit</string>
+    <string name="rekap_absen">Rekapitulasi Absensi</string>
+    <string name="_01_juni_2025_s_d_01_juli_2025">--- ---</string>
+    <string name="on_time">On Time</string>
+    <string name="izin">Izin</string>
+    <string name="terlambat">Terlambat</string>
+    <string name="tidak_hadir">Tidak Hadir</string>
+    <string name="image_header">image_header</string>
+    <string name="logout">LogOut</string>
+    <string name="no_handphone">no_handphone</string>
+    <string name="tanggal_lahir">tanggal_lahir</string>
+    <string name="back">back</string>
+    <string name="keluar">Keluar</string>
+    <string name="absen_keluar">Absen Keluar</string>
+    <string name="absen_masuk">Absen Masuk</string>
+    <string name="absen_masuk_dan_keluar">Absen Masuk dan Keluar</string>
+    <string name="masuk">Masuk</string>
+    <string name="absensi_harian">ABSENSI HARIAN</string>
+    <string name="sistem_kehadiran_digital">Sistem Kehadiran Digital</string>
+    <string name="masuk_ke_akun">Masuk Ke Akun</string>
+    <string name="silahkan_login_untuk_melanjutkan">Silahkan Login Untuk Melanjutkan</string>
+    <string name="create_service_to_build_up_people">Create Service To BUILD UP People</string>
+    <string name="_2026_souci_indoprima_all_rights_reserved">© 2026 Souci Indoprima. All Rights Reserved.</string>
+    <string name="lupa_password">Lupa password ?</string>
+    <string name="password">password</string>
+    <string name="username">username</string>
+    <string name="masukkan_nama">Masukkan nama</string>
+    <string name="dd_mm_yyyy">DD/MM/YYYY</string>
+    <string name="masukkan_alamat">Masukkan alamat</string>
+    <string name="masukkan_nomor_handphone">Masukkan nomor handphone</string>
+    <string name="batal">Batal</string>
+    <string name="simpan">Simpan</string>
+    <string name="hp">No Handphone</string>
+    <string name="alamat">Alamat</string>
+    <string name="nama">Nama</string>
+    <string name="Cuti">Pilih Cuti</string>
+    <string name="Pilih_Izin">Pilih Izin</string>
+    <string name="jenis_cuti">Jenis Cuti</string>
+    <string name="tanggal_mulai">Tanggal Mulai</string>
+    <string name="pilih_tanggal">pilih tanggal</string>
+    <string name="tanggal_selesai">Tanggal Selesai</string>
+    <string name="tanggal_masuk_kerja">Tanggal Masuk Kerja</string>
+    <string name="keterangan">Keterangan</string>
+    <string name="jelaskan_keterangan_mengapa_cuti">Jelaskan keterangan mengapa cuti</string>
+    <string name="upload_dokumen_pendukung">Upload Dokumen Pendukung (jpg,jpeg,png,pdf)</string>
+    <string name="pilih_dokumen">pilih dokumen...</string>
+    <string name="kirim">Kirim</string>
+    <string name="jenis_izin">Jenis Izin</string>
+    <string name="tanggal_izin">Tanggal Izin</string>
+    <string name="pilih_waktu">pilih waktu</string>
+    <string name="waktu_mulai_lembur">Waktu Mulai Lembur</string>
+    <string name="tanggal_lembur">Tanggal Lembur</string>
+    <string name="waktu_selesai_lembur">Waktu Selesai Lembur</string>
+    <string name="total_durasi">Total Durasi</string>
+    <string name="kategori_lembur">Kategori Lembur</string>
+    <string name="keterangan_tugas">Keterangan Tugas</string>
+    <string name="jelaskan_keterangan_mengapa_izin">jelaskan keterangan mengapa izin</string>
+    <string name="jelaskan_tugas_yang_akan_dikerjakan">jelaskan tugas yang akan dikerjakan</string>
+    <string name="pilih_kategori_lembur">Pilih Kategori Lembur</string>
+    <string name="history_absensi">History Absensi</string>
+    <string name="jam_masuk">Jam Masuk</string>
+    <string name="jam_keluar">Jam Keluar</string>
+    <string name="history_pengajuan_cuti">History Pengajuan Cuti</string>
+    <string name="tambah_cuti">Tambah Cuti</string>
+    <string name="tambah_lembur">Tambah Lembur</string>
+    <string name="tambah_izin">Tambah Izin</string>
+    <string name="address_not_found">Alamat tidak ditemukan</string>
+    <string name="location_failed">Gagal mengambil lokasi</string>
+    <string name="location_permission_denied">Izin lokasi ditolak</string>
+    <string name="data_bulan_ini_tidak_ada">Data bulan ini tidak ada</string>
+    <string name="tanggal_lahirr">Tanggal Lahir</string>
+
+    <string-array name="shift_options">
+        <item>Pilih Shift …</item>
+        <item>Shift Pagi ( 08.00 s/d 17.00 )</item>
+        <item>Shift Malam ( 18.00 s/d 07.00 )</item>
+    </string-array>
+
+    <string-array name="jenis_cuti_options">
+        <item>Pilih Jenis Cuti …</item>
+        <item>Cuti Tahunan</item>
+        <item>Cuti Melahirkan</item>
+        <item>Cuti Menikah</item>
+        <item>Cuti Besar</item>
+        <item>Cuti Tanpa Gaji</item>
+    </string-array>
+
+    <string-array name="jenis_izin_options">
+        <item>Pilih Jenis Izin …</item>
+        <item>Izin Sakit Tanpa Surat Dokter</item>
+        <item>Izin Pulang Cepat</item>
+        <item>Izin Mengurus Dokumen</item>
+        <item>Izin Keperluan Keluarga</item>
+        <item>Izin Sakit Dengan Surat Dokter</item>
+    </string-array>
+</resources>
+
+
+

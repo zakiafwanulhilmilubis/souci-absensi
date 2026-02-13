@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:fillViewport="true"
+    android:background="@android:color/white">
+
+    <!-- ===== CONTENT ===== -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Header/Toolbar -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/hadirtoolbar"
+            android:layout_width="0dp"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/blue"
+            android:elevation="4dp"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:navigationIconTint="@android:color/white"
+            app:title="Catat Kehadiran"
+            app:titleTextColor="@android:color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Form Container -->
+        <LinearLayout
+            android:id="@+id/formContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="24dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/hadirtoolbar">
+
+            <ProgressBar
+                android:id="@+id/progressProfile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_gravity="center"
+                android:indeterminate="true"/>
+
+            <!-- Nama -->
+            <TextView
+                android:id="@+id/tvNama"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="John Doe"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="@color/blue" />
+
+            <!-- Jabatan -->
+            <TextView
+                android:id="@+id/tvJabatan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Business Process Development"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginTop="4dp" />
+
+            <!-- NIP -->
+            <TextView
+                android:id="@+id/tvNip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="102836472"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginTop="2dp" />
+
+            <!-- Foto -->
+            <ImageView
+                android:id="@+id/imgProfile"
+                android:layout_width="200dp"
+                android:layout_height="260dp"
+                android:layout_marginTop="24dp"
+                android:scaleType="centerCrop"
+                android:background="@drawable/bg_rounded_16"
+                tools:src="@tools:sample/avatars" />
+
+            <!-- Label Jam Masuk -->
+            <TextView
+                android:id="@+id/tv_labelhadir"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Jam Masuk"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginTop="24dp" />
+
+            <!-- Jam -->
+            <TextView
+                android:id="@+id/tvJam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="08:00:05"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/blue"
+                android:layout_marginTop="4dp" />
+
+            <!-- Lokasi -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/placemarker"
+                    app:tint="@color/blue" />
+
+                <TextView
+                    android:id="@+id/tvLokasi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="Jl. Sei Serayu, Babura Sunggal, Kec. Medan Sunggal, Kota Medan, Sumatera Utara"
+                    android:textSize="13sp"
+                    android:textColor="#555555" />
+            </LinearLayout>
+
+            <!-- Button Kirim -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKirimHadir"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:text="Catat Jam Masuk"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white"
+                app:cornerRadius="12dp"
+                app:backgroundTint="@color/blue" />
+
+
+        </LinearLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- ===== LOADING OVERLAY ===== -->
+    <FrameLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+</FrameLayout>
