@@ -1,10 +1,13 @@
 package com.example.souci_absensi.data.network
 
+import com.example.souci_absensi.data.request.ForgotPasswordRequest
+import com.example.souci_absensi.data.request.ResetPasswordRequest
 import com.example.souci_absensi.data.response.AbsenHariIniResponse
 import com.example.souci_absensi.data.response.AbsenPulangResponse
 import com.example.souci_absensi.data.response.AbsensiResponse
 import com.example.souci_absensi.data.response.BasicResponse
 import com.example.souci_absensi.data.response.CutiCreateResponse
+import com.example.souci_absensi.data.response.ForgotPasswordResponse
 import com.example.souci_absensi.data.response.HistoryAbsensiResponse
 import com.example.souci_absensi.data.response.HistoryCutiResponse
 import com.example.souci_absensi.data.response.HistoryIzinItem
@@ -20,12 +23,14 @@ import com.example.souci_absensi.data.response.LoginResponse
 import com.example.souci_absensi.data.response.ProfileCatatResponse
 import com.example.souci_absensi.data.response.ProfileKaryawanResponse
 import com.example.souci_absensi.data.response.RekapResponse
+import com.example.souci_absensi.data.response.ResetPasswordResponse
 import com.example.souci_absensi.data.response.ShiftResponse
 import com.example.souci_absensi.data.response.UpdateProfileResponse
 import com.example.souci_absensi.data.response.UploadPhotoResponse
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Call
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
@@ -163,5 +168,15 @@ interface ApiService {
 
     @GET("izin/hari-ini")
     fun getIzinHariIni(): Call<IzinHariIniResponse>
+
+    @POST("forgot-password")
+    suspend fun forgotPassword(
+        @Body request: ForgotPasswordRequest
+    ): Response<ForgotPasswordResponse>
+
+    @POST("reset-password")
+    fun resetPassword(
+        @Body request: ResetPasswordRequest
+    ): Call<ResetPasswordResponse>
 
 }
