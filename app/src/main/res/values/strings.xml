@@ -90,6 +90,8 @@
     <string name="location_permission_denied">Izin lokasi ditolak</string>
     <string name="data_bulan_ini_tidak_ada">Data bulan ini tidak ada</string>
     <string name="tanggal_lahirr">Tanggal Lahir</string>
+    <string name="masukan_email_yang_kamu_daftarkan_nuntuk_reset_password">Masukan email yang kamu daftarkan\nuntuk reset password</string>
+    <string name="lupa_npassword">Lupa\nPassword?</string>
 
     <string-array name="shift_options">
         <item>Pilih Shift …</item>

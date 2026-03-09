@@ -9,6 +9,8 @@ import com.example.souci_absensi.data.network.ApiClient
 import com.example.souci_absensi.data.request.ForgotPasswordRequest
 import com.example.souci_absensi.databinding.ActivityForgotBinding
 import kotlinx.coroutines.launch
+import android.view.View
+import androidx.appcompat.app.AlertDialog
 
 class ForgotActivity : AppCompatActivity() {
 
@@ -48,21 +50,26 @@ class ForgotActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
 
+            showLoading(true) // tampilkan loading
+
             try {
 
                 val response = ApiClient.getApi().forgotPassword(
                     ForgotPasswordRequest(email)
                 )
 
+                showLoading(false) // sembunyikan loading
+
                 if (response.isSuccessful) {
 
-                    Toast.makeText(
-                        this@ForgotActivity,
-                        response.body()?.message ?: "Berhasil",
-                        Toast.LENGTH_LONG
-                    ).show()
-
-                    finish()
+                    AlertDialog.Builder(this@ForgotActivity)
+                        .setTitle("Email Berhasil Dikirim!")
+                        .setMessage(response.body()?.message ?: "Silakan cek email kamu.")
+                        .setCancelable(false)
+                        .setPositiveButton("OK") { _, _ ->
+                            finish() // kembali ke halaman login
+                        }
+                        .show()
 
                 } else {
 
@@ -75,6 +82,8 @@ class ForgotActivity : AppCompatActivity() {
 
             } catch (e: Exception) {
 
+                showLoading(false)
+
                 Toast.makeText(
                     this@ForgotActivity,
                     "Terjadi kesalahan: ${e.message}",
@@ -82,5 +91,9 @@ class ForgotActivity : AppCompatActivity() {
                 ).show()
             }
         }
+    }
+
+    private fun showLoading(isLoading: Boolean) {
+        binding.loadingOverlay.visibility = if (isLoading) View.VISIBLE else View.GONE
     }
 }
