@@ -237,7 +237,7 @@ class EditProfileFragment : Fragment() {
                     if (response.isSuccessful) {
                         showDialog("Berhasil", response.body()?.message ?: "Profile diperbarui")
                     } else {
-                        showDialog("Gagal", "Upload foto gagal")
+                        showDialog("Gagal", "Upload foto gagal, ukuran foto terlalu besar")
                     }
                 }
 

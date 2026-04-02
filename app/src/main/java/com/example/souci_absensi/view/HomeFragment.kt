@@ -23,6 +23,10 @@ import com.example.souci_absensi.MainActivity
 import com.example.souci_absensi.data.response.RekapResponse
 import com.google.android.gms.location.LocationServices
 import java.util.Locale
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class HomeFragment : Fragment() {
 
@@ -84,55 +88,63 @@ class HomeFragment : Fragment() {
 
 
     private fun loadHomeData(token: String) {
-        // Tampilkan loading
         showLoading(true)
 
         val apiService = ApiClient.getApi()
 
-        // Kirim token di header Authorization
-        apiService.getHomeKaryawan("Bearer $token").enqueue(object : Callback<HomeKaryawanResponse> {
-            override fun onResponse(
-                call: Call<HomeKaryawanResponse>,
-                response: Response<HomeKaryawanResponse>
-            ) {
-                // Sembunyikan loading
-                showLoading(false)
+        apiService.getHomeKaryawan("Bearer $token")
+            .enqueue(object : Callback<HomeKaryawanResponse> {
 
-                if (response.isSuccessful) {
-                    val body = response.body()
-                    if (body != null && body.status) {
-                        val data = body.data
+                override fun onResponse(
+                    call: Call<HomeKaryawanResponse>,
+                    response: Response<HomeKaryawanResponse>
+                ) {
 
-                        binding.tvUserName.text = data.nama
-                        binding.tvUserPosition.text = data.jabatan.uppercase()
+                    if (!isAdded || _binding == null) return
 
-                        Glide.with(this@HomeFragment)
-                            .load(data.foto)
-                            .placeholder(R.drawable.blank_foto)
-                            .error(R.drawable.blank_foto)
-                            .into(binding.ivProfile)
-                    } else {
-                        Toast.makeText(requireContext(), "Data kosong atau status false", Toast.LENGTH_SHORT).show()
+                    showLoading(false)
+
+                    if (response.isSuccessful) {
+                        val body = response.body()
+                        if (body != null && body.status) {
+                            val data = body.data
+
+                            _binding?.let { binding ->
+                                binding.tvUserName.text = data.nama
+                                binding.tvUserPosition.text = data.jabatan.uppercase()
+
+                                Glide.with(this@HomeFragment)
+                                    .load(data.foto)
+                                    .placeholder(R.drawable.blank_foto)
+                                    .error(R.drawable.blank_foto)
+                                    .into(binding.ivProfile)
+                            }
+
+                        } else {
+                            Toast.makeText(requireContext(), "Data kosong", Toast.LENGTH_SHORT).show()
+                        }
                     }
-                } else {
-                    Toast.makeText(requireContext(), "Response gagal: ${response.code()}", Toast.LENGTH_SHORT).show()
                 }
-            }
 
-            override fun onFailure(call: Call<HomeKaryawanResponse>, t: Throwable) {
-                // Sembunyikan loading
-                showLoading(false)
+                override fun onFailure(call: Call<HomeKaryawanResponse>, t: Throwable) {
 
-                Toast.makeText(requireContext(), "Gagal memuat data: ${t.localizedMessage}", Toast.LENGTH_LONG).show()
-            }
-        })
+                    if (!isAdded || _binding == null) return
+
+                    showLoading(false)
+
+                    Toast.makeText(
+                        requireContext(),
+                        "Gagal: ${t.localizedMessage}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            })
     }
 
     private fun getCurrentLocation() {
         val fusedLocationClient =
             LocationServices.getFusedLocationProviderClient(requireActivity())
 
-        // Cek permission
         if (ActivityCompat.checkSelfPermission(
                 requireContext(),
                 Manifest.permission.ACCESS_FINE_LOCATION
@@ -148,21 +160,44 @@ class HomeFragment : Fragment() {
 
         fusedLocationClient.lastLocation.addOnSuccessListener { location ->
             if (location != null) {
-                val geocoder = Geocoder(requireContext(), Locale.getDefault())
-                val addresses = geocoder.getFromLocation(
-                    location.latitude,
-                    location.longitude,
-                    1
-                )
 
-                if (!addresses.isNullOrEmpty()) {
-                    val address = addresses[0].getAddressLine(0)
-                    binding.tvAddress.text = address
-                } else {
-                    binding.tvAddress.text = "Alamat tidak ditemukan"
+                lifecycleScope.launch(Dispatchers.IO) {
+                    try {
+
+                        val geocoder = Geocoder(requireContext(), Locale.getDefault())
+
+                        val addresses = geocoder.getFromLocation(
+                            location.latitude,
+                            location.longitude,
+                            1
+                        )
+
+                        val addressText =
+                            if (!addresses.isNullOrEmpty()) {
+                                addresses[0].getAddressLine(0)
+                            } else {
+                                "Alamat tidak ditemukan"
+                            }
+
+                        withContext(Dispatchers.Main) {
+                            if (_binding != null) {
+                                binding.tvAddress.text = addressText
+                            }
+                        }
+
+                    } catch (e: Exception) {
+
+                        withContext(Dispatchers.Main) {
+                            if (_binding != null) {
+                                binding.tvAddress.text = "Gagal mendapatkan alamat"
+                            }
+                        }
+
+                    }
                 }
+
             } else {
-                binding.tvAddress.text = "Lokasi tidak tersedia"
+                _binding?.tvAddress?.text = "Lokasi tidak tersedia"
             }
         }
     }
@@ -237,22 +272,23 @@ class HomeFragment : Fragment() {
         }
     }
 
-
     private fun showLoading(isLoading: Boolean) {
-        binding.progressBar.visibility =
-            if (isLoading) View.VISIBLE else View.GONE
+        _binding?.let { binding ->
 
-        if (isLoading) {
-            binding.layoutContent.visibility = View.GONE
-        } else {
-            binding.layoutContent.visibility = View.VISIBLE
+            binding.progressBar.visibility =
+                if (isLoading) View.VISIBLE else View.GONE
 
-            // Animasi fade in konten
-            binding.layoutContent.alpha = 0f
-            binding.layoutContent.animate()
-                .alpha(1f)
-                .setDuration(300)
-                .start()
+            if (isLoading) {
+                binding.layoutContent.visibility = View.GONE
+            } else {
+                binding.layoutContent.visibility = View.VISIBLE
+
+                binding.layoutContent.alpha = 0f
+                binding.layoutContent.animate()
+                    .alpha(1f)
+                    .setDuration(300)
+                    .start()
+            }
         }
     }
 

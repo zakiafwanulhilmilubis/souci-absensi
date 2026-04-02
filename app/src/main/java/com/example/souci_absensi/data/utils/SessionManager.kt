@@ -5,6 +5,11 @@ import androidx.core.content.edit
 
 class SessionManager(context: Context) {
 
+    companion object {
+        const val KEY_REMEMBER_ME = "REMEMBER_ME"
+        const val KEY_USERNAME = "USERNAME"
+    }
+
     private val prefs =
         context.getSharedPreferences("AUTH_PREF", Context.MODE_PRIVATE)
 
@@ -17,7 +22,16 @@ class SessionManager(context: Context) {
     }
 
     fun logout() {
+        val remember = getBoolean(KEY_REMEMBER_ME)
+        val username = getString(KEY_USERNAME)
+
         prefs.edit { clear() }
+
+        // restore kalau remember aktif
+        if (remember) {
+            saveBoolean(KEY_REMEMBER_ME, true)
+            username?.let { saveString(KEY_USERNAME, it) }
+        }
     }
 
     fun saveBoolean(key: String, value: Boolean) {

@@ -66,6 +66,7 @@ class ProfileFragment : Fragment() {
     }
 
     private fun loadProfile(token: String) {
+
         ApiClient.getApi(token).getProfile()
             .enqueue(object : Callback<ProfileKaryawanResponse> {
 
@@ -73,27 +74,32 @@ class ProfileFragment : Fragment() {
                     call: Call<ProfileKaryawanResponse>,
                     response: Response<ProfileKaryawanResponse>
                 ) {
+
+                    if (!isAdded || _binding == null) return
+
                     if (response.isSuccessful && response.body() != null) {
 
                         val body = response.body()!!
                         if (body.status) {
+
                             val data = body.data
 
-                            binding.tvProfileName.text = data.nama
-                            binding.tvProfilePosition.text = data.jabatan.uppercase()
-                            binding.tvBirthDate.text =
-                                formatTanggalIndo(data.tanggalLahir)
-                            binding.tvAddress.text = data.alamat
-                            binding.tvPhone.text =
-                                formatNomorIndonesia(data.noWa)
+                            _binding?.let { binding ->
+                                binding.tvProfileName.text = data.nama
+                                binding.tvProfilePosition.text = data.jabatan.uppercase()
+                                binding.tvBirthDate.text =
+                                    formatTanggalIndo(data.tanggalLahir)
+                                binding.tvAddress.text = data.alamat
+                                binding.tvPhone.text =
+                                    formatNomorIndonesia(data.noWa)
 
-                            Glide.with(this@ProfileFragment)
-                                .load(data.foto)
-                                .placeholder(R.drawable.blank_foto)
-                                .error(R.drawable.blank_foto)
-                                .into(binding.ivProfilePicture)
+                                Glide.with(this@ProfileFragment)
+                                    .load(data.foto)
+                                    .placeholder(R.drawable.blank_foto)
+                                    .error(R.drawable.blank_foto)
+                                    .into(binding.ivProfilePicture)
+                            }
 
-                            // ⬇️ SELESAI → TAMPILKAN KONTEN
                             showLoading(false)
 
                         } else {
@@ -116,7 +122,11 @@ class ProfileFragment : Fragment() {
                 }
 
                 override fun onFailure(call: Call<ProfileKaryawanResponse>, t: Throwable) {
+
+                    if (!isAdded || _binding == null) return
+
                     showLoading(false)
+
                     Toast.makeText(
                         requireContext(),
                         "Error: ${t.localizedMessage}",
@@ -129,18 +139,21 @@ class ProfileFragment : Fragment() {
     // ================= LOADING =================
 
     private fun showLoading(isLoading: Boolean) {
-        binding.progressBar.visibility =
-            if (isLoading) View.VISIBLE else View.GONE
+        _binding?.let { binding ->
 
-        if (isLoading) {
-            binding.layoutContent.visibility = View.GONE
-        } else {
-            binding.layoutContent.visibility = View.VISIBLE
-            binding.layoutContent.alpha = 0f
-            binding.layoutContent.animate()
-                .alpha(1f)
-                .setDuration(300)
-                .start()
+            binding.progressBar.visibility =
+                if (isLoading) View.VISIBLE else View.GONE
+
+            if (isLoading) {
+                binding.layoutContent.visibility = View.GONE
+            } else {
+                binding.layoutContent.visibility = View.VISIBLE
+                binding.layoutContent.alpha = 0f
+                binding.layoutContent.animate()
+                    .alpha(1f)
+                    .setDuration(300)
+                    .start()
+            }
         }
     }
 

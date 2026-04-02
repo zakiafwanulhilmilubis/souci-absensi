@@ -179,18 +179,33 @@
                         app:tint="#3B82F6" />
                 </LinearLayout>
 
-                <!-- Forgot Password -->
-                <TextView
-                    android:id="@+id/tvForgotPassword"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/lupa_password"
-                    android:textAlignment="textEnd"
-                    android:textColor="#3B82F6"
-                    android:textSize="14sp"
-                    android:layout_marginBottom="24dp"
-                    android:clickable="true"
-                    android:focusable="true" />
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical">
+
+                    <CheckBox
+                        android:id="@+id/cbRememberMe"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Ingat Saya"
+                        android:textColor="#1E293B" />
+S
+                    <TextView
+                        android:id="@+id/tvForgotPassword"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lupa_password"
+                        android:textColor="#3B82F6"
+                        android:textSize="14sp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                </LinearLayout>
+
 
                 <!-- Login Button -->
                 <com.google.android.material.button.MaterialButton
@@ -227,7 +242,7 @@
             android:id="@+id/tvCopyright"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="50dp"
             android:text="@string/_2026_souci_indoprima_all_rights_reserved"
             android:textColor="#64748B"
             android:textSize="12sp"

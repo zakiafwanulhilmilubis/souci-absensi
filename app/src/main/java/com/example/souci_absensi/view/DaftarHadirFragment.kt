@@ -213,20 +213,51 @@ class DaftarHadirFragment : Fragment() {
                     call: Call<AbsenPulangResponse>,
                     response: Response<AbsenPulangResponse>
                 ) {
+
                     showLoading(false)
 
-                    if (response.isSuccessful && response.body()?.success == true) {
-                        showSuccessDialog(
-                            title = "Absen Pulang Berhasil",
-                            message = response.body()!!.message
-                        ) {
-                            parentFragmentManager.popBackStack()
+                    if (response.isSuccessful) {
+
+                        val body = response.body()
+
+                        if (body?.success == true) {
+
+                            showSuccessDialog(
+                                title = "Absen Pulang Berhasil",
+                                message = body.message
+                            ) {
+                                parentFragmentManager.popBackStack()
+                            }
+
+                        } else {
+
+                            showErrorDialog(
+                                "Gagal Absen Pulang",
+                                body?.message ?: "Terjadi kesalahan"
+                            )
                         }
+
                     } else {
-                        showErrorDialog(
-                            "Gagal Absen Pulang",
-                            response.body()?.message ?: "Terjadi kesalahan"
-                        )
+
+                        val errorBody = response.errorBody()?.string()
+
+                        if (response.code() == 403 || response.code() == 430) {
+
+                            showErrorDialog(
+                                title = "Gagal Absen",
+                                message = """
+                Anda berada di luar radius absensi.
+                Silakan mendekat ke lokasi kantor.
+                """.trimIndent()
+                            )
+
+                        } else {
+
+                            showErrorDialog(
+                                "Terjadi Kesalahan",
+                                "Error ${response.code()}\n$errorBody"
+                            )
+                        }
                     }
                 }
 

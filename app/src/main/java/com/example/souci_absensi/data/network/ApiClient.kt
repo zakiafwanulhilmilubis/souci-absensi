@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object ApiClient {
 
-    private const val BASE_URL = "http://192.168.101.2:8000/api/"
+    private const val BASE_URL = "https://absensi.souci.co.id/api/"
 
     fun getApi(token: String? = null): ApiService {
 

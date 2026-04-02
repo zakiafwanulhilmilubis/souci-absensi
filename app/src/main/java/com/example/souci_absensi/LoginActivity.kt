@@ -24,6 +24,24 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val session = SessionManager(this)
+
+        // ✅ AUTO LOGIN
+        val isRemember = session.getBoolean(SessionManager.KEY_REMEMBER_ME)
+        val token = session.getToken()
+
+        if (isRemember && !token.isNullOrEmpty()) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+
+        // ✅ LOAD DATA
+        binding.etUsername.setText(session.getString(SessionManager.KEY_USERNAME))
+        binding.cbRememberMe.isChecked =
+            session.getBoolean(SessionManager.KEY_REMEMBER_ME)
+
+        // ✅ LISTENER
         binding.btnLogin.setOnClickListener { handleLogin() }
         binding.tvForgotPassword.setOnClickListener { handleForgotPassword() }
         binding.ivTogglePassword.setOnClickListener { togglePasswordVisibility() }
@@ -83,7 +101,17 @@ class LoginActivity : AppCompatActivity() {
                         return
                     }
 
-                    SessionManager(this@LoginActivity).saveToken(token)
+                    val session = SessionManager(this@LoginActivity)
+
+                    // ✅ SIMPAN TOKEN
+                    session.saveToken(token)
+
+                    // ✅ SIMPAN REMEMBER ME
+                    val isRemember = binding.cbRememberMe.isChecked
+                    session.saveBoolean(SessionManager.KEY_REMEMBER_ME, isRemember)
+
+                    // ✅ SIMPAN USERNAME
+                    session.saveString(SessionManager.KEY_USERNAME, username)
 
                     Toast.makeText(
                         this@LoginActivity,
@@ -95,6 +123,7 @@ class LoginActivity : AppCompatActivity() {
                         Intent(this@LoginActivity, MainActivity::class.java)
                     )
                     finish()
+
                 } else {
                     Toast.makeText(
                         this@LoginActivity,
