@@ -20,6 +20,8 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.util.Calendar
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 class HistoryCutiFragment : Fragment() {
 
@@ -162,35 +164,50 @@ class HistoryCutiFragment : Fragment() {
 
     // ================= FILTER =================
     private fun isSameMonthAndYear(dateString: String): Boolean {
-        val sdf = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault())
-        val date = sdf.parse(dateString.take(10)) ?: return false
+        return try {
+            val date = if (dateString.contains("T")) {
+                // ✅ Konversi UTC → WIB dulu baru ambil bulan/tahun
+                java.time.ZonedDateTime.parse(dateString)
+                    .withZoneSameInstant(java.time.ZoneId.of("Asia/Jakarta"))
+                    .toLocalDate()
+            } else {
+                LocalDate.parse(dateString.take(10), DateTimeFormatter.ofPattern("yyyy-MM-dd"))
+            }
 
-        val cal = Calendar.getInstance()
-        cal.time = date
+            val month = date.monthValue - 1
+            val year = date.year
 
-        val month = cal.get(Calendar.MONTH)
-        val year = cal.get(Calendar.YEAR)
-
-        return month == selectedMonth && year == selectedYear
+            month == selectedMonth && year == selectedYear
+        } catch (e: Exception) {
+            false
+        }
     }
 
     // ================= MAPPING =================
     private fun HistoryCutiResponse.toCutiItem(): CutiItem {
 
-        val inputFormat =
-            java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault())
+        val inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+        val outputFormatter = DateTimeFormatter.ofPattern("EEEE, dd MMM yyyy", java.util.Locale("id"))
 
-        val outputFormat =
-            java.text.SimpleDateFormat("EEEE, dd MMM yyyy", java.util.Locale("id"))
-
-        val startDate = inputFormat.parse(tanggalMulai.take(10))
-        val endDate = inputFormat.parse(tanggalSelesai.take(10))
-
-        val tanggalFormatted = if (startDate != null && endDate != null) {
-            "${outputFormat.format(startDate)} - ${outputFormat.format(endDate)}"
+        // ✅ Parse dengan timezone WIB jika format ISO (ada T dan Z)
+        val startDate = if (tanggalMulai.contains("T")) {
+            java.time.ZonedDateTime.parse(tanggalMulai)
+                .withZoneSameInstant(java.time.ZoneId.of("Asia/Jakarta"))
+                .toLocalDate()
         } else {
-            "-"
+            LocalDate.parse(tanggalMulai.take(10), inputFormatter)
         }
+
+        val endDate = if (tanggalSelesai.contains("T")) {
+            java.time.ZonedDateTime.parse(tanggalSelesai)
+                .withZoneSameInstant(java.time.ZoneId.of("Asia/Jakarta"))
+                .toLocalDate()
+        } else {
+            LocalDate.parse(tanggalSelesai.take(10), inputFormatter)
+        }
+
+        val tanggalFormatted =
+            "${startDate.format(outputFormatter)} - ${endDate.format(outputFormatter)}"
 
         return CutiItem(
             jenisCuti = jenisCuti,

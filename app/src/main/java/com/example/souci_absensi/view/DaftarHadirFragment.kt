@@ -1,5 +1,6 @@
 package com.example.souci_absensi.view
 
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -21,6 +22,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import androidx.exifinterface.media.ExifInterface
 
 
 class DaftarHadirFragment : Fragment() {
@@ -141,9 +143,6 @@ class DaftarHadirFragment : Fragment() {
             .show()
     }
 
-
-
-
     private fun toast(msg: String) =
         Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
 
@@ -183,17 +182,10 @@ class DaftarHadirFragment : Fragment() {
         val isMockLocation =
             "0".toRequestBody("text/plain".toMediaType())
 
-        val inputStream =
-            requireContext().contentResolver.openInputStream(data.photoUri)
-                ?: run {
-                    toast("Gagal membaca foto")
-                    showLoading(false)
-                    return
-                }
+        val compressedBytes = compressImage(data.photoUri)
 
         val reqFile =
-            inputStream.readBytes()
-                .toRequestBody("image/*".toMediaType())
+            compressedBytes.toRequestBody("image/jpeg".toMediaType())
 
         val fotoKeluar = MultipartBody.Part.createFormData(
             "foto_keluar",
@@ -309,18 +301,10 @@ class DaftarHadirFragment : Fragment() {
         val isMockLocation =
             "0".toRequestBody("text/plain".toMediaType()) // 🔥 FIX BOOLEAN
 
-        val inputStream =
-            requireContext().contentResolver.openInputStream(data.photoUri)
-                ?: run {
-                    toast("Gagal membaca foto")
-                    binding.btnKirimHadir.isEnabled = true
-                    showLoading(false)
-                    return
-                }
+        val compressedBytes = compressImage(data.photoUri)
 
         val reqFile =
-            inputStream.readBytes()
-                .toRequestBody("image/*".toMediaType())
+            compressedBytes.toRequestBody("image/jpeg".toMediaType())
 
         val fotoPart = MultipartBody.Part.createFormData(
             "foto_masuk",
@@ -415,6 +399,58 @@ class DaftarHadirFragment : Fragment() {
             }
 
         })
+    }
+
+    private fun compressImage(uri: Uri): ByteArray {
+        val inputStream = requireContext().contentResolver.openInputStream(uri)
+        val bitmap = android.graphics.BitmapFactory.decodeStream(inputStream)
+
+        // 🔥 ambil EXIF
+        val inputStreamExif = requireContext().contentResolver.openInputStream(uri)
+        val exif = ExifInterface(inputStreamExif!!)
+        val orientation = exif.getAttributeInt(
+            ExifInterface.TAG_ORIENTATION,
+            ExifInterface.ORIENTATION_NORMAL
+        )
+
+        val rotatedBitmap = when (orientation) {
+            ExifInterface.ORIENTATION_ROTATE_90 -> rotateBitmap(bitmap, 90f)
+            ExifInterface.ORIENTATION_ROTATE_180 -> rotateBitmap(bitmap, 180f)
+            ExifInterface.ORIENTATION_ROTATE_270 -> rotateBitmap(bitmap, 270f)
+            else -> bitmap
+        }
+
+        // 🔥 resize setelah rotate
+        val resizedBitmap = android.graphics.Bitmap.createScaledBitmap(
+            rotatedBitmap,
+            800,
+            800,
+            true
+        )
+
+        val outputStream = java.io.ByteArrayOutputStream()
+        resizedBitmap.compress(
+            android.graphics.Bitmap.CompressFormat.JPEG,
+            50,
+            outputStream
+        )
+
+        return outputStream.toByteArray()
+    }
+
+
+    private fun rotateBitmap(bitmap: android.graphics.Bitmap, degree: Float): android.graphics.Bitmap {
+        val matrix = android.graphics.Matrix()
+        matrix.postRotate(degree)
+        return android.graphics.Bitmap.createBitmap(
+            bitmap,
+            0,
+            0,
+            bitmap.width,
+            bitmap.height,
+            matrix,
+            true
+        )
     }
 
     private fun showLoading(show: Boolean) {

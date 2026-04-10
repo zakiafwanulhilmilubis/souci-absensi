@@ -65,15 +65,6 @@
                     android:orientation="vertical"
                     android:gravity="center">
 
-                    <ImageView
-                        android:id="@+id/iv_notification"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/outline_notifications_24"
-                        android:layout_marginBottom="8dp"
-                        android:contentDescription="@string/notification"
-                        app:tint="@color/blue" />
-
                     <de.hdodenhof.circleimageview.CircleImageView
                         android:id="@+id/iv_profile"
                         android:layout_width="50dp"

@@ -24,7 +24,6 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@color/blue"
             android:elevation="4dp"
-            app:navigationIcon="@drawable/ic_arrow_back"
             app:navigationIconTint="@android:color/white"
             app:title="Catat Kehadiran"
             app:titleTextColor="@android:color/white"

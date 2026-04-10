@@ -189,12 +189,16 @@ class HistoryLemburFragment : Fragment() {
     }
 
     // ================= DATE HELPER =================
+// ================= DATE HELPER =================
     private fun parseDate(dateStr: String): Calendar? {
         return try {
-            val sdf =
-                SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault()).apply {
+                timeZone = java.util.TimeZone.getTimeZone("UTC") // ✅ parse sebagai UTC
+            }
             val date = sdf.parse(dateStr)
-            Calendar.getInstance().apply { time = date!! }
+            Calendar.getInstance(java.util.TimeZone.getTimeZone("Asia/Jakarta")).apply {
+                time = date!! // ✅ konversi ke WIB
+            }
         } catch (e: Exception) {
             null
         }
@@ -202,10 +206,12 @@ class HistoryLemburFragment : Fragment() {
 
     private fun formatTanggal(dateStr: String): String {
         return try {
-            val input =
-                SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
-            val output =
-                SimpleDateFormat("EEEE, dd MMMM yyyy", Locale("id"))
+            val input = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault()).apply {
+                timeZone = java.util.TimeZone.getTimeZone("UTC") // ✅ parse sebagai UTC
+            }
+            val output = SimpleDateFormat("EEEE, dd MMMM yyyy", Locale("id")).apply {
+                timeZone = java.util.TimeZone.getTimeZone("Asia/Jakarta") // ✅ format dalam WIB
+            }
             output.format(input.parse(dateStr)!!)
         } catch (e: Exception) {
             "-"

@@ -189,18 +189,23 @@ class CutiFragment : Fragment() {
             })
     }
 
-    // ================= DATE PICKER =================
+
     private fun showDatePicker(onDateSelected: (String) -> Unit) {
+        val tempCalendar = Calendar.getInstance() // ✅ bikin baru, jangan pakai `calendar` global
         val dialog = DatePickerDialog(
             requireContext(),
             { _, year, month, day ->
-                calendar.set(year, month, day)
+                tempCalendar.set(year, month, day)
+                tempCalendar.set(Calendar.HOUR_OF_DAY, 0) // ✅ reset jam ke 00:00
+                tempCalendar.set(Calendar.MINUTE, 0)
+                tempCalendar.set(Calendar.SECOND, 0)
+                tempCalendar.set(Calendar.MILLISECOND, 0)
                 val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-                onDateSelected(sdf.format(calendar.time))
+                onDateSelected(sdf.format(tempCalendar.time))
             },
-            calendar.get(Calendar.YEAR),
-            calendar.get(Calendar.MONTH),
-            calendar.get(Calendar.DAY_OF_MONTH)
+            tempCalendar.get(Calendar.YEAR),
+            tempCalendar.get(Calendar.MONTH),
+            tempCalendar.get(Calendar.DAY_OF_MONTH)
         )
         dialog.show()
     }
@@ -341,9 +346,14 @@ class CutiFragment : Fragment() {
             }
             .show()
     }
+
     private fun formatDateToApi(date: String): String {
-        val input = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-        val output = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val input = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply {
+            timeZone = TimeZone.getTimeZone("Asia/Jakarta") // ✅ tambah ini
+        }
+        val output = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).apply {
+            timeZone = TimeZone.getTimeZone("Asia/Jakarta") // ✅ tambah ini
+        }
         return output.format(input.parse(date)!!)
     }
 
